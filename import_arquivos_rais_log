@@ -1,0 +1,13 @@
+2026-02-12 11:11:29,247 | INFO | Conexao com MySQL OK
+2026-02-12 11:11:30,707 | INFO | Arquivo ja importado e validado: RAIS_VINC_PUB_NI.7z -> RAIS_VINC_PUB_NI.COMT (rows=16544)
+2026-02-12 12:05:29,531 | INFO | Conexao com MySQL OK
+2026-02-12 13:37:35,261 | INFO | Conexao com MySQL OK
+2026-02-12 13:37:46,620 | INFO | Extraindo o arquivo C:\Users\RafaeMaciel\OneDrive - BYX CAPITAL S A\Documentos\Scripts Python\Projeto_RAIS\dados\RAIS_ESTAB_PUB.7z
+2026-02-12 13:37:46,621 | INFO | Processando o arquivo: RAIS_ESTAB_PUB.COMT do RAIS_ESTAB_PUB.7z
+2026-02-12 13:37:46,763 | INFO | 
+Definindo separador...
+2026-02-12 13:38:03,477 | INFO | O separador definido foi: ,
+2026-02-12 13:38:08,754 | INFO | 
+Tabela tb_arq_rais_estab_pub pronto para uso!
+2026-02-12 13:38:08,902 | INFO | 
+Iniciando a importação dos dados na tabela: tb_arq_rais_estab_pub
