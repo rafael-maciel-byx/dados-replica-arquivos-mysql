@@ -407,13 +407,40 @@ def main():
     #iniciando a leitura dos arquivos 
     try:
         for zip_file in ZIP_DIR.glob("*.7z"):
-            #with tempfile.TemporaryDirectory() as : # essa função faz a criação de um local temp para a extração dos dados, depois é excluido
                 
-                with py7zr.SevenZipFile(zip_file, mode="r") as z:
+                nomes = []
+            
+                try:
+                    #with tempfile.TemporaryDirectory() as : # essa função faz a criação de um local temp para a extração dos dados, depois é excluido
+                    with py7zr.SevenZipFile(zip_file, mode="r") as z:
                     # capturando os nomes dos arquivos dentro dos zip
-                    nomes = z.getnames()
-                    z.extract(path=DIR_EXTRACT)
-                    logging.info(f"Extraindo o arquivo {zip_file}")
+                    
+                        nomes = z.getnames()
+                        # z.extract(path=tempfile) # esse usa o caminho temporario
+                        z.extract(path=DIR_EXTRACT)
+                        logging.info(f"Extraindo o arquivo {zip_file}")
+                    
+                except OSError as e:
+                        erro = str(e)
+
+                        if '[Errno 28]' in erro or 'no space left on device' in erro.lower():
+                            print("ERROR ao extrair: falta de armazenamento disponivel para a extração do arquivo")
+                        else:
+                            print(f"ERRO inesperado, parando a execução")
+                            print(f"Detalhe:{erro}")
+                        
+                        print("Interrompendo a importação!")
+                        sys.exit(1)
+                except py7zr.exceptions.Bad7zFile as e:
+                        logging.error(f"ERRO O arquivo '{zip_file.name}' está corrompido ou não é um arquivo 7z válido.")
+                        logging.error(f"  Detalhe: {e}")
+                        logging.warning("Pulando para o próximo arquivo .7z...")
+
+                except Exception as e:
+                        print("ERRO inesperado finalizando!")
+                        print(e)
+                        sys.exit(1)
+
 
                 for nome in nomes:
                     caminho = Path(DIR_EXTRACT) / nome
